@@ -1,0 +1,30 @@
+CREATE TABLE N_RollCall (Roll NUMBER PRIMARY KEY, Name VARCHAR2(50));
+CREATE TABLE O_RollCall (Roll NUMBER PRIMARY KEY, Name VARCHAR2(50));
+
+INSERT INTO N_RollCall VALUES (1,'Aadi');
+INSERT INTO N_RollCall VALUES (2,'Rohit');
+
+INSERT INTO O_RollCall VALUES (2,'Rohit');
+
+SET SERVEROUTPUT ON;
+
+DECLARE
+  CURSOR c_check(p_roll NUMBER) IS
+    SELECT Roll FROM O_RollCall WHERE Roll=p_roll;
+
+  v_roll NUMBER;
+BEGIN
+  FOR rec IN (SELECT Roll,Name FROM N_RollCall) LOOP
+    OPEN c_check(rec.Roll);
+    FETCH c_check INTO v_roll;
+
+    IF c_check%NOTFOUND THEN
+      INSERT INTO O_RollCall VALUES(rec.Roll,rec.Name);
+    END IF;
+
+    CLOSE c_check;
+  END LOOP;
+
+  DBMS_OUTPUT.PUT_LINE('Merge Done');
+END;
+/

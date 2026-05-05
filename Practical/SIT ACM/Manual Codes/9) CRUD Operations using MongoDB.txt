@@ -1,0 +1,21 @@
+use company;
+
+db.employee.insertOne({emp_id:1, name:"Aadi", salary:20000, dept:"HR"});
+
+db.employee.insertOne({emp_id:2, name:"Rohit", salary:30000, dept:"IT"});
+
+db.employee.insertOne({emp_id:3, name:"Rahul", salary:15000, dept:"HR"});
+
+db.employee.find();
+
+db.employee.find({salary:{$gt:20000}});
+
+db.employee.updateOne({emp_id:1}, {$set:{salary:25000}});
+
+db.employee.deleteOne({emp_id:2});
+
+db.employee.find();
+
+db.employee.find({name:/^A/});
+
+db.employee.find({dept:{$in:["HR","IT"]}});

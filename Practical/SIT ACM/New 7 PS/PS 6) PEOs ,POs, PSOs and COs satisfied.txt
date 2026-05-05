@@ -1,0 +1,28 @@
+CREATE TABLE Stud_Marks (Roll NUMBER, Name VARCHAR2(50), Total_marks NUMBER);
+CREATE TABLE Result (Roll NUMBER, Name VARCHAR2(50), Class VARCHAR2(20));
+
+INSERT INTO Stud_Marks VALUES (1,'Aadi',1200);
+INSERT INTO Stud_Marks VALUES (2,'Rohit',950);
+
+CREATE OR REPLACE PROCEDURE proc_Grade IS
+  CURSOR c1 IS SELECT Roll,Name,Total_marks FROM Stud_Marks;
+  v_class VARCHAR2(20);
+BEGIN
+  FOR rec IN c1 LOOP
+    IF rec.Total_marks BETWEEN 990 AND 1500 THEN
+      v_class:='Distinction';
+    ELSIF rec.Total_marks BETWEEN 900 AND 989 THEN
+      v_class:='First Class';
+    ELSE
+      v_class:='Pass';
+    END IF;
+
+    INSERT INTO Result VALUES(rec.Roll,rec.Name,v_class);
+  END LOOP;
+END;
+/
+
+BEGIN
+  proc_Grade;
+END;
+/
